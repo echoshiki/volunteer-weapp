@@ -32,6 +32,8 @@ export default defineAppConfig({
 		'pages/order/detail/index',
 		'pages/order/comment/index',
 		'pages/association/index',
+		'pages/article/index',
+		'pages/article/detail/index',
 		'pages/onboarding/index',
 		'pages/login/index',
 	],

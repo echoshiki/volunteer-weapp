@@ -1,6 +1,7 @@
 import { View, Text } from '@tarojs/components';
-import { Page, Heading, Carousel, GridNav, Empty, Cell, Divider } from '@/components/ui';
+import { Page, Heading, Carousel, GridNav, Empty, Cell, Divider, ArticleCard } from '@/components/ui';
 import { useActivityList } from '@/hooks/useActivity';
+import { useArticleList } from '@/hooks/useArticle';
 import { mapsTo } from '@/utils/common';
 import { Loading } from '@/components/ui/Loading';
 import { useHomeDashboard } from '@/hooks/useHome';
@@ -55,6 +56,12 @@ export default function HomePage() {
 
 	// 数据：推荐的志愿活动
 	const { list: activityList, isLoading: isActivityLoading } = useActivityList({
+		isRecommend: true,
+		pageSize: 5,
+	});
+
+	// 数据：推荐的社区资讯
+	const { list: articleList, isLoading: isArticleLoading } = useArticleList({
 		isRecommend: true,
 		pageSize: 5,
 	});
@@ -163,6 +170,36 @@ export default function HomePage() {
 									<View key={item.activityId}>
 										<ActivityCard activity={item} layout="horizontal" />
 										{index < activityList.length - 1 && <Divider className="mt-4" />}
+									</View>
+								))}
+							</>
+						)}
+					</View>
+				</Cell>
+			</View>
+
+			{/* 社区资讯 */}
+			<View className="container-x mb-4">
+				<Cell>
+					<Heading title="社区资讯" link={{ name: '更多资讯', url: '/pages/article/index' }} />
+					<View className="flex flex-col gap-2">
+						{isArticleLoading ? (
+							<Loading />
+						) : articleList.length === 0 ? (
+							<Empty title="暂无社区资讯" />
+						) : (
+							<>
+								{articleList.map((item, index) => (
+									<View key={item.articleId}>
+										<ArticleCard
+											title={item.title}
+											cover={item.imgPath}
+											summary={item.summary}
+											author={item.author}
+											createAt={item.createTime}
+											onClick={() => mapsTo(`/pages/article/detail/index?id=${item.articleId}`)}
+										/>
+										{index < articleList.length - 1 && <Divider className="mt-4" />}
 									</View>
 								))}
 							</>

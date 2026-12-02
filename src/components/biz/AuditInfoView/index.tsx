@@ -39,7 +39,7 @@ export const AuditInfoView = () => {
 									cover={item.imgPath}
 									summary={item.summary}
 									createAt={item.createTime}
-									onClick={() => handleViewDetail(item.title, item.content)}
+									onClick={() => handleViewDetail(item.title, item.content || '')}
 								/>
 							</Cell>
 						))}

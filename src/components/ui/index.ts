@@ -25,3 +25,4 @@ export * from './Tabs';
 export * from './Rate';
 export * from './FileUploader';
 export * from './ImagePreview';
+export * from './ArticleCard';
